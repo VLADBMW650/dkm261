@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цифровые технологии будущего &amp; Экспертные системы — Научно-образовательный портал</title>
+<style>
+  :root {
+    --bg-main: #f3faf5;
+    --bg-card: #ffffff;
+    --bg-soft: #dcfce7;
+    --primary: #15803d;
+    --primary-dark: #14532d;
+    --accent: #22c55e;
+    --text-main: #14261c;
+    --text-muted: #4b6656;
+    --border: #bbf7d0;
+    --shadow: 0 8px 24px rgba(21, 128, 61, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #16a34a 100%);
+    color: #ffffff;
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.25);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav button {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  nav button:hover, nav button.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+
+  .page-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .page-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--bg-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    margin: 28px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--bg-soft);
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--text-main);
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-outline:hover {
+    background: var(--bg-soft);
+    color: var(--primary-dark);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-card {
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf3 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 18px 0;
+  }
+
+  th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--bg-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .sources-box {
+    background: #ecfdf3;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+
+  .sources-box ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+
+  .sources-box li {
+    margin-bottom: 10px;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .sources-box li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+  }
+
+  a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    color: var(--primary-dark);
+  }
+
+  .author-banner {
+    background: linear-gradient(135deg, #dcfce7 0%, #f3faf5 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .author-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.94rem;
+  }
+
+  .author-meta span {
+    background: #ffffff;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .source-item-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .source-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 2px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px;
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-badge">FUTURE TECH</span>
+      <span>Научно-образовательный портал</span>
+    </div>
+    <nav id="main-nav">
+      <button class="active" onclick="showPage('es-summary', this)">Реферат: Структура ЭС</button>
+      <button onclick="showPage('es-sources', this)">Источники реферата ЭС</button>
+      <button onclick="showPage('home', this)">Главная</button>
+      <button onclick="showPage('robotics', this)">01 Робототехника</button>
+      <button onclick="showPage('blockchain', this)">02 Блокчейн</button>
+      <button onclick="showPage('iot', this)">03 Интернет вещей</button>
+      <button onclick="showPage('5g', this)">04 5G-технологии</button>
+      <button onclick="showPage('author', this)">Контакты и автор</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- СТРАНИЦА 1 (СВЕРХУ): КРАТКОЕ СОДЕРЖАНИЕ РЕФЕРАТА И АВТОР -->
+  <section id="es-summary" class="page-section active">
+    <div class="hero">
+      <span class="tag">Научный реферат • Искусственный интеллект • Минск, 2026</span>
+      <h1>Реферат по теме: «Структура экспертных систем»</h1>
+      <p class="lead">Краткое содержание работы, ключевые архитектурные компоненты, модели представления знаний, стратегии логического вывода и сведения об авторе.</p>
+      
+      <div class="author-banner">
+        <div>
+          <h3 style="margin-bottom: 4px;">Сведения об авторе реферата</h3>
+          <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);">Кафедра информационных технологий и интеллектуальных систем</p>
+        </div>
+        <div class="author-meta">
+          <span><strong>Автор:</strong> Глушкова М. С.</span>
+          <span><strong>Группа:</strong> ДКМ-261</span>
+          <span><strong>Email:</strong> <a href="mailto:margo040908@icloud.com">margo040908@icloud.com</a></span>
+          <span><strong>Год:</strong> 2026</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" onclick="showPage('es-sources', document.querySelectorAll('#main-nav button')[1])">Перейти к списку источников реферата →</button>
+        <button class="btn btn-outline" onclick="showPage('home', document.querySelectorAll('#main-nav button')[2])">На главную портала</button>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-value">6 модулей</div>
+        <div class="stat-label">Базовая архитектура статической ЭС</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4 модели</div>
+        <div class="stat-label">Представления знаний в БЗ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2 стратегии</div>
+        <div class="stat-label">Прямой и обратный логический вывод</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4 роли</div>
+        <div class="stat-label">Участники разработки и эксплуатации</div>
+      </div>
+    </div>
+
+    <h2>1. Актуальность и цель работы</h2>
+    <div class="card">
+      <p><strong>Экспертная система (ЭС)</strong> — это сложный программный комплекс, аккумулирующий знания высококвалифицированных специалистов в узкой предметной области и способный тиражировать этот опыт для консультации пользователей при неполноте или неопределенности исходных данных.</p>
+      <p style="margin-bottom: 0;"><strong>Цель реферата:</strong> рассмотреть архитектуру экспертных систем, изучить назначение и принципы взаимодействия их основных структурных компонентов, а также определить роли специалистов, участвующих в их создании и использовании.</p>
+    </div>
+
+    <h2>2. Краткое содержание по разделам реферата</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Раздел 2. Понятие и назначение ЭС</h3>
+        <p>Рассмотрены ключевые отличия ЭС от обычных прикладных программ: работа со знаниями и эвристиками, способность объяснять ход рассуждений, модульность (отделение знаний от кода) и обработка нечеткой информации с помощью коэффициентов уверенности.</p>
+      </div>
+      <div class="card">
+        <h3>Раздел 3. Обобщенная архитектура ЭС</h3>
+        <p>Описана классическая структура статической ЭС (6 базовых модулей) и особенности динамических ЭС реального времени, дополняемых подсистемами сопряжения и моделирования внешнего мира.</p>
+      </div>
+      <div class="card">
+        <h3>Раздел 4. Основные компоненты ЭС</h3>
+        <p>Детально разобраны База знаний (продукции, семантические сети, фреймы, предикаты), Рабочая память, Механизм логического вывода (прямой и обратный вывод), Подсистема приобретения знаний, Подсистема объяснений («Как?» и «Почему?») и Интеллектуальный интерфейс.</p>
+      </div>
+      <div class="card">
+        <h3>Раздел 5–6. Участники процесса и заключение</h3>
+        <p>Определены функции 4 ключевых ролей: эксперт, инженер по знаниям (когнитолог), программист и конечный пользователь. В заключении отмечена интеграция классических ЭС с машинным обучением и большими языковыми моделями (LLM).</p>
+      </div>
+    </div>
+
+    <h2>3. Сводная таблица структурных компонентов ЭС</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Компонент системы</th>
+          <th>Основное назначение</th>
+          <th>Ключевые особенности</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>База знаний (БЗ)</strong></td>
+          <td>Хранение долгосрочных систематизированных знаний предметной области</td>
+          <td>Продукционные правила («ЕСЛИ — ТО»), семантические сети, фреймы, логика предикатов</td>
+        </tr>
+        <tr>
+          <td><strong>Рабочая память (БД)</strong></td>
+          <td>Хранение исходных и промежуточных фактов текущей сессии</td>
+          <td>Очищается после завершения консультации, в отличие от постоянной БЗ</td>
+        </tr>
+        <tr>
+          <td><strong>Механизм логического вывода</strong></td>
+          <td>Моделирование рассуждений эксперта и поиск решения</td>
+          <td>Прямой вывод (от данных к цели) и обратный вывод (от гипотезы к фактам)</td>
+        </tr>
+        <tr>
+          <td><strong>Подсистема приобретения знаний</strong></td>
+          <td>Наполнение, редактирование и проверка БЗ</td>
+          <td>Контроль непротиворечивости, выявление конфликтующих и дублирующихся правил</td>
+        </tr>
+        <tr>
+          <td><strong>Подсистема объяснений</strong></td>
+          <td>Обоснование выводов и повышение доверия пользователя</td>
+          <td>Ответы на вопросы «Как?» (цепочка правил) и «Почему?» (зачем запрошен факт)</td>
+        </tr>
+        <tr>
+          <td><strong>Интеллектуальный интерфейс</strong></td>
+          <td>Ведение диалога между системой и пользователем</td>
+          <td>Графические формы, меню, элементы естественного языка, визуализация решений</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- СТРАНИЦА 2 (СВЕРХУ): ССЫЛКИ НА ИСТОЧНИКИ РЕФЕРАТА -->
+  <section id="es-sources" class="page-section">
+    <div class="hero">
+      <span class="tag">Библиография и ресурсы • 6 источников</span>
+      <h1>Список использованных источников реферата «Структура экспертных систем»</h1>
+      <p class="lead">Библиографические описания и рабочие ссылки на учебники, монографии и справочные ресурсы по проектированию экспертных систем и инженерии знаний.</p>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="showPage('es-summary', document.querySelectorAll('#main-nav button')[0])">← Вернуться к содержанию реферата</button>
+      </div>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 01</span>
+      <h3>Гаврилова Т. А., Хорошевский В. Ф. Базы знаний интеллектуальных систем</h3>
+      <p><strong>Библиографическая запись:</strong> Гаврилова Т. А., Хорошевский В. Ф. Базы знаний интеллектуальных систем : учебник для вузов. — СПб. : Питер, 2001. — 384 с. (ISBN 5-272-00071-4).</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="http://raai.botik.ru/Resource/Book.ru.shtml" target="_blank" rel="noopener noreferrer">Российская ассоциация искусственного интеллекта (РАИИ) — описание учебника</a> | 
+        <a href="https://studfile.net/preview/9750104/" target="_blank" rel="noopener noreferrer">Конспект и материалы по учебнику на StudFile</a>
+      </p>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 02</span>
+      <h3>Джарратано Д., Райли Г. Экспертные системы: принципы разработки и программирование</h3>
+      <p><strong>Библиографическая запись:</strong> Джарратано Д., Райли Г. Экспертные системы: принципы разработки и программирование : пер. с англ. — 4-е изд. — М. : ООО «И.Д. Вильямс», 2007. — 1152 с. (ISBN 978-5-8459-1156-8).</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="https://www.williamspublishing.com/Books/978-5-8459-1156-8.html" target="_blank" rel="noopener noreferrer">Издательство «Вильямс» — страница книги</a> | 
+        <a href="https://search.rsl.ru/ru/record/01003051616" target="_blank" rel="noopener noreferrer">Карточка в Российской государственной библиотеке (РГБ)</a>
+      </p>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 03</span>
+      <h3>Джексон П. Введение в экспертные системы</h3>
+      <p><strong>Библиографическая запись:</strong> Джексон П. Введение в экспертные системы : пер. с англ. — 3-е изд. — М. : Издательский дом «Вильямс», 2001. — 624 с. (ISBN 5-8459-0150-2).</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="https://www.williamspublishing.com/Books/sci_ExpertSystems.html" target="_blank" rel="noopener noreferrer">Издательство «Вильямс» — описание 3-го издания</a> | 
+        <a href="https://library.bmstu.ru/Catalog/Details/47147" target="_blank" rel="noopener noreferrer">Электронный каталог библиотеки МГТУ им. Н. Э. Баумана</a>
+      </p>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 04</span>
+      <h3>Остроух А. В. Интеллектуальные системы</h3>
+      <p><strong>Библиографическая запись:</strong> Остроух А. В. Интеллектуальные системы : учебное пособие / монография. — Красноярск : Научно-инновационный центр, 2020. — 110 с. / 316 с. (ISBN 978-5-907208-27-8).</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="https://nkras.ru/arhiv/2020/ostroukh2.pdf" target="_blank" rel="noopener noreferrer">Полный текст издания в архиве Научно-инновационного центра (PDF)</a> | 
+        <a href="https://elib.nlb.by/catalog/Author/Home?author=%D0%9E%D1%81%D1%82%D1%80%D0%BE%D1%83%D1%85%2C+%D0%90.+%D0%92." target="_blank" rel="noopener noreferrer">Электронный каталог Национальной библиотеки Беларуси</a>
+      </p>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 05</span>
+      <h3>Рассел С., Норвиг П. Искусственный интеллект: современный подход</h3>
+      <p><strong>Библиографическая запись:</strong> Рассел С., Норвиг П. Искусственный интеллект: современный подход : пер. с англ. — 4-е изд. — М. : Диалектика, 2021. — 1408 с.</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener noreferrer">Официальный сайт книги «Artificial Intelligence: A Modern Approach» (UC Berkeley)</a>
+      </p>
+    </div>
+
+    <div class="source-item-card">
+      <span class="source-num">Источник 06</span>
+      <h3>Частиков А. П., Гаврилова Т. А., Белов Д. Л. Разработка экспертных систем. Среда CLIPS</h3>
+      <p><strong>Библиографическая запись:</strong> Частиков А. П., Гаврилова Т. А., Белов Д. Л. Разработка экспертных систем. Среда CLIPS. — СПб. : БХВ-Петербург, 2003. — 608 с. (ISBN 5-94157-097-X).</p>
+      <p style="margin-bottom: 0;"><strong>Ссылки на издание:</strong> 
+        <a href="https://www.clipsrules.net/" target="_blank" rel="noopener noreferrer">Официальный портал среды разработки экспертных систем CLIPS</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ГЛАВНАЯ СТРАНИЦА ПОРТАЛА -->
+  <section id="home" class="page-section">
+    <div class="hero">
+      <span class="tag">Индустрия 4.0 и цифровая трансформация</span>
+      <h1>Ключевые технологии цифрового будущего</h1>
+      <p class="lead">Научно-образовательный портал о фундаментальных принципах работы, системной архитектуре, прикладных кейсах и перспективах развития сквозных цифровых технологий: от беспроводных сетей 5G до автономной робототехники, блокчейна и Интернета вещей.</p>
+      <div class="btn-group">
+        <button class="btn" onclick="showPage('robotics', document.querySelectorAll('#main-nav button')[3])">Начать изучение →</button>
+        <button class="btn btn-outline" onclick="showPage('author', document.querySelectorAll('#main-nav button')[7])">Об авторе проекта</button>
+      </div>
+    </div>
+
+    <h2>Тематические разделы исследований</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Раздел 01 • ISO 8373 / ROS 2</span>
+        <h3>Робототехника: характеристики и тенденции развития</h3>
+        <p>Промышленные манипуляторы, коллаборативные роботы (коботы), автономные мобильные платформы AMR, сенсорика LiDAR и интеграция воплощенного искусственного интеллекта (Embodied AI).</p>
+        <button class="btn btn-outline" onclick="showPage('robotics', document.querySelectorAll('#main-nav button')[3])">Перейти к разделу →</button>
+      </div>
+
+      <div class="card">
+        <span class="tag">Раздел 02 • ISO/TC 307 / Web3</span>
+        <h3>Блокчейн: характеристики и тенденции развития</h3>
+        <p>Распределенные реестры (DLT), алгоритмы консенсуса PoS и BFT, смарт-контракты, решения второго уровня (Layer 2), доказательства с нулевым разглашением (ZK-Proofs) и токенизация активов (RWA).</p>
+        <button class="btn btn-outline" onclick="showPage('blockchain', document.querySelectorAll('#main-nav button')[4])">Перейти к разделу →</button>
+      </div>
+
+      <div class="card">
+        <span class="tag">Раздел 03 • MQTT / Matter / IIoT</span>
+        <h3>Интернет вещей (IoT): характеристики и тенденции развития</h3>
+        <p>Протоколы LPWAN (LoRaWAN, NB-IoT), многоуровневая архитектура сбора телеметрии, периферийный интеллект (AIoT), цифровые двойники (Digital Twins) и промышленный интернет вещей (IIoT).</p>
+        <button class="btn btn-outline" onclick="showPage('iot', document.querySelectorAll('#main-nav button')[5])">Перейти к разделу →</button>
+      </div>
+
+      <div class="card">
+        <span class="tag">Раздел 04 • IMT-2020 / 3GPP Rel-18</span>
+        <h3>5G-технологии связи: характеристики и тенденции развития</h3>
+        <p>Скорость до 20 Гбит/с, сверхнизкая задержка 1 мс, диапазоны Sub-6 ГГц и mmWave, технологии Massive MIMO, Beamforming, Network Slicing и переход к стандартам 5G-Advanced и 6G.</p>
+        <button class="btn btn-outline" onclick="showPage('5g', document.querySelectorAll('#main-nav button')[6])">Перейти к разделу →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 01: РОБОТОТЕХНИКА -->
+  <section id="robotics" class="page-section">
+    <div class="hero">
+      <span class="tag">Раздел 01 • Автоматизация и мехатроника</span>
+      <h1>Робототехника: характеристики и тенденции развития</h1>
+      <p class="lead">Комплексная научно-техническая дисциплина, объединяющая механику, электронику, сенсорику и искусственный интеллект для создания автономных и полуавтономных машин.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-value">±0.01 мм</div>
+        <div class="stat-label">Повторяемость позиционирования прецизионных манипуляторов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">6–7 DoF</div>
+        <div class="stat-label">Степеней свободы (Degrees of Freedom) кинематики</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">&gt; 4.2 млн</div>
+        <div class="stat-label">Промышленных роботов в эксплуатации в мире (IFR)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">&lt; 10 мс</div>
+        <div class="stat-label">Цикл обратной связи контура управления сервоприводов</div>
+      </div>
+    </div>
+
+    <h2>Классификация современных робототехнических систем</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Класс систем</th>
+          <th>Ключевые параметры</th>
+          <th>Особенности и сферы применения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Промышленные роботы</strong></td>
+          <td>Грузоподъемность до 2300 кг, высокая скорость</td>
+          <td>Сварка, покраска, штамповка, паллетирование и сборка в изолированных ячейках.</td>
+        </tr>
+        <tr>
+          <td><strong>Коботы (Cobots)</strong></td>
+          <td>Датчики крутящего момента, стандарт ISO/TS 15066</td>
+          <td>Безопасная совместная работа бок о бок с человеком без защитных ограждений.</td>
+        </tr>
+        <tr>
+          <td><strong>Мобильные платформы AMR</strong></td>
+          <td>Навигация SLAM, 3D-LiDAR, стереокамеры</td>
+          <td>Автономная внутрискладская логистика с динамическим построением маршрута и объездом препятствий.</td>
+        </tr>
+        <tr>
+          <td><strong>Гуманоидные и сервисные</strong></td>
+          <td>Двуногая локомоция, мультимодальный ИИ</td>
+          <td>Работа в инфраструктуре, спроектированной для человека, медицина, инспекция объектов.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Архитектура и тенденции развития</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Программная среда ROS 2 (Robot Operating System)</h3>
+        <p>Модульный фреймворк с поддержкой протокола реального времени DDS (Data Distribution Service), обеспечивающий надежный обмен данными между узлами сенсоров, планировщиками траекторий и приводами.</p>
+      </div>
+      <div class="card">
+        <h3>2. Сенсорное слияние (Sensor Fusion) и SLAM</h3>
+        <p>Объединение данных твердотельных LiDAR, RGB-D камер, инерциальных измерительных блоков (IMU) и ультразвуковых сонаров для одновременной локализации и построения 3D-карты пространства.</p>
+      </div>
+      <div class="card">
+        <h3>3. Воплощенный ИИ (Embodied AI) и VLA-модели</h3>
+        <p>Интеграция моделей Vision-Language-Action позволяет роботам понимать естественные голосовые инструкции, распознавать незнакомые объекты и адаптировать захват без жесткого программирования.</p>
+      </div>
+      <div class="card">
+        <h3>4. Цифровые двойники и симуляция (Sim-to-Real)</h3>
+        <p>Обучение нейросетевых контроллеров с подкреплением в фотореалистичных физических симуляторах (NVIDIA Isaac Sim, Gazebo) с последующим переносом моделей на реальное оборудование.</p>
+      </div>
+    </div>
+
+    <div class="sources-box">
+      <h3>Источники и спецификации:</h3>
+      <ul>
+        <li><strong>International Federation of Robotics (IFR):</strong> <a href="https://ifr.org/worldrobotics/" target="_blank" rel="noopener noreferrer">World Robotics Report — ifr.org/worldrobotics</a></li>
+        <li><strong>ISO 8373:2021:</strong> <a href="https://www.iso.org/standard/75539.html" target="_blank" rel="noopener noreferrer">Robotics — Vocabulary &amp; Collaborative Robot Safety (ISO/TS 15066) — iso.org/standard/75539.html</a></li>
+        <li><strong>Open Robotics:</strong> <a href="https://docs.ros.org/" target="_blank" rel="noopener noreferrer">ROS 2 Documentation &amp; Architecture — docs.ros.org</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 02: БЛОКЧЕЙН -->
+  <section id="blockchain" class="page-section">
+    <div class="hero">
+      <span class="tag">Раздел 02 • Распределенные реестры и криптография</span>
+      <h1>Блокчейн: характеристики и тенденции развития</h1>
+      <p class="lead">Децентрализованная криптографически защищенная база данных (DLT), обеспечивающая неизменность записей, прозрачность транзакций и автоматическое исполнение обязательств без посредников.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-value">SHA-256</div>
+        <div class="stat-label">Криптографическое хэширование и деревья Меркла</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100k+ TPS</div>
+        <div class="stat-label">Пропускная способность модульных сетей Layer 2</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">&lt; 1 сек</div>
+        <div class="stat-label">Детерминированная финализация в BFT-протоколах</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-99.95%</div>
+        <div class="stat-label">Снижение энергопотребления при переходе на Proof-of-Stake</div>
+      </div>
+    </div>
+
+    <h2>Сравнение алгоритмов консенсуса и типов сетей</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Механизм / Тип сети</th>
+          <th>Принцип валидации</th>
+          <th>Преимущества и сферы применения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Proof-of-Work (PoW)</strong></td>
+          <td>Вычислительная работа (криптографический майнинг)</td>
+          <td>Максимальная децентрализация и устойчивость к атакам Сивиллы (публичные сети, Bitcoin).</td>
+        </tr>
+        <tr>
+          <td><strong>Proof-of-Stake (PoS)</strong></td>
+          <td>Экономический залог валидаторов (стейкинг)</td>
+          <td>Высокая энергоэффективность, поддержка шардинга и масштабирования (Ethereum).</td>
+        </tr>
+        <tr>
+          <td><strong>PBFT / Raft (Консорциумные)</strong></td>
+          <td>Голосование авторизованных узлов консорциума</td>
+          <td>Мгновенная финализация и разграничение прав доступа для корпораций (Hyperledger Fabric).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Ключевые технологии и тенденции развития</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Смарт-контракты и децентрализованные оракулы</h3>
+        <p>Детерминированный программный код в виртуальных машинах (EVM, WASM), автоматически исполняющий условия сделок при получении верифицированных внешних данных через сети оракулов.</p>
+      </div>
+      <div class="card">
+        <h3>2. Масштабирование Layer 2 и Rollups</h3>
+        <p>Вынесение вычислений за пределы основного блокчейна (Optimistic и ZK-Rollups) с публикацией сжатых криптографических доказательств в базовый слой для снижения комиссий в десятки раз.</p>
+      </div>
+      <div class="card">
+        <h3>3. Доказательства с нулевым разглашением (Zero-Knowledge)</h3>
+        <p>Криптографические протоколы (zk-SNARKs, zk-STARKs), позволяющие математически подтвердить истинность утверждения или право доступа без раскрытия самих конфиденциальных данных.</p>
+      </div>
+      <div class="card">
+        <h3>4. Токенизация реальных активов (RWA) и CBDC</h3>
+        <p>Перевод прав на недвижимость, ценные бумаги, логистические накладные и цифровые валюты центральных банков в программируемый формат с круглосуточным клирингом.</p>
+      </div>
+    </div>
+
+    <div class="sources-box">
+      <h3>Источники и спецификации:</h3>
+      <ul>
+        <li><strong>ISO/TC 307:</strong> <a href="https://www.iso.org/committee/6266604.html" target="_blank" rel="noopener noreferrer">Blockchain and distributed ledger technologies — iso.org/committee/6266604.html</a></li>
+        <li><strong>NISTIR 8202:</strong> <a href="https://csrc.nist.gov/pubs/ir/8202/final" target="_blank" rel="noopener noreferrer">Blockchain Technology Overview — csrc.nist.gov/pubs/ir/8202/final</a></li>
+        <li><strong>Ethereum Foundation:</strong> <a href="https://ethereum.org/en/developers/docs/scaling/" target="_blank" rel="noopener noreferrer">Layer 2 Scaling &amp; Zero-Knowledge Proofs Documentation — ethereum.org/en/developers/docs/scaling</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 03: ИНТЕРНЕТ ВЕЩЕЙ (IoT) -->
+  <section id="iot" class="page-section">
+    <div class="hero">
+      <span class="tag">Раздел 03 • Киберфизические системы и телеметрия</span>
+      <h1>Интернет вещей (IoT): характеристики и тенденции развития</h1>
+      <p class="lead">Глобальная сеть физических объектов («вещей»), оснащенных встроенными датчиками, исполнительными механизмами и сетевыми интерфейсами для автономного сбора данных и взаимодействия без участия человека.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-value">30+ млрд</div>
+        <div class="stat-label">Подключенных IoT-устройств в мире к 2027–2030 гг.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">до 15 км</div>
+        <div class="stat-label">Дальность связи энергоэффективных сетей LPWAN</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5–10 лет</div>
+        <div class="stat-label">Автономная работа датчика от одного элемента питания</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">IPv6 / 6LoWPAN</div>
+        <div class="stat-label">Прямая адресация миллиардов маломощных узлов</div>
+      </div>
+    </div>
+
+    <h2>Стек протоколов передачи данных в Интернете вещей</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Протокол / Стандарт</th>
+          <th>Радиус и скорость</th>
+          <th>Применение и особенности</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LoRaWAN / NB-IoT</strong></td>
+          <td>До 15 км, 0.3–250 кбит/с</td>
+          <td>Умное ЖКХ, счетчики ресурсов, точное земледелие, экологический мониторинг.</td>
+        </tr>
+        <tr>
+          <td><strong>Thread / Zigbee / Matter</strong></td>
+          <td>10–100 м, Mesh-топология</td>
+          <td>Умный дом, автоматизация зданий, кроссплатформенная совместимость устройств.</td>
+        </tr>
+        <tr>
+          <td><strong>MQTT / CoAP (Прикладной)</strong></td>
+          <td>Минимальный заголовок (от 2 байт)</td>
+          <td>Асинхронная доставка телеметрии по модели «Издатель–Подписчик» (Pub/Sub).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Архитектура и тенденции развития</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Многоуровневая архитектура IoT</h3>
+        <p>Включает уровень восприятия (датчики и актуаторы), сетевой уровень (шлюзы и протоколы связи), уровень промежуточного ПО (брокеры сообщений, базы временных рядов) и уровень бизнес-приложений.</p>
+      </div>
+      <div class="card">
+        <h3>2. AIoT и периферийная аналитика (TinyML)</h3>
+        <p>Запуск сжатых нейросетей непосредственно на микроконтроллерах (Edge-устройствах) для распознавания аномалий, вибраций и звука без отправки сырого трафика в облако.</p>
+      </div>
+      <div class="card">
+        <h3>3. Цифровые двойники (Digital Twins)</h3>
+        <p>Виртуальные копии физических турбин, зданий или целых городских кварталов, непрерывно обновляемые потоком IoT-телеметрии для предиктивного обслуживания (Predictive Maintenance).</p>
+      </div>
+      <div class="card">
+        <h3>4. Унификация стандарта Matter и кибербезопасность</h3>
+        <p>Внедрение единого IP-совместимого стандарта Matter, аппаратных криптомодулей (Secure Element) и архитектуры Zero Trust для защиты периферийных узлов от ботнет-атак.</p>
+      </div>
+    </div>
+
+    <div class="sources-box">
+      <h3>Источники и спецификации:</h3>
+      <ul>
+        <li><strong>ITU-T Recommendation Y.4000 / Y.2060:</strong> <a href="https://www.itu.int/rec/T-REC-Y.2060" target="_blank" rel="noopener noreferrer">Overview of the Internet of things — itu.int/rec/T-REC-Y.2060</a></li>
+        <li><strong>OASIS Standard:</strong> <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html" target="_blank" rel="noopener noreferrer">MQTT Version 5.0 Specification — docs.oasis-open.org/mqtt/mqtt/v5.0</a></li>
+        <li><strong>Connectivity Standards Alliance (CSA):</strong> <a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener noreferrer">Matter Smart Home Standard — csa-iot.org/all-solutions/matter</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 04: 5G-ТЕХНОЛОГИИ -->
+  <section id="5g" class="page-section">
+    <div class="hero">
+      <span class="tag">Раздел 04 • Беспроводные сети пятого поколения</span>
+      <h1>5G-технологии связи: характеристики и тенденции развития</h1>
+      <p class="lead">Спецификация IMT-2020 формулирует беспрецедентные физические и частотные параметры сетей пятого поколения для сверхширокополосной связи, критических приложений и массового IoT.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-value">10–20 Гбит/с</div>
+        <div class="stat-label">Пиковая скорость передачи данных (eMBB)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1 мс</div>
+        <div class="stat-label">Сверхнизкая задержка в радиоканале (URLLC)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1 млн / км²</div>
+        <div class="stat-label">Плотность подключенных устройств (mMTC)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">до 100 ГГц</div>
+        <div class="stat-label">Освоение миллиметрового диапазона mmWave</div>
+      </div>
+    </div>
+
+    <h2>Частотные диапазоны: Sub-6 ГГц и mmWave</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Диапазон</th>
+          <th>Частоты</th>
+          <th>Особенности и применение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>FR1 (Sub-6 ГГц)</strong></td>
+          <td>410 МГц – 7125 МГц</td>
+          <td>Широкое покрытие, отличное проникновение сквозь стены, «золотой диапазон» 3.5 ГГц.</td>
+        </tr>
+        <tr>
+          <td><strong>FR2 (mmWave)</strong></td>
+          <td>24.25 ГГц – 71 ГГц</td>
+          <td>Сверхширокая полоса, скорость до 20 Гбит/с, для стадионов, вокзалов и умных производств.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Архитектура, применение и переход к 6G</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Massive MIMO и Beamforming</h3>
+        <p>Решетки из 64–128 антенных элементов (64T64R) передают параллельные потоки данных и фокусируют радиосигнал в узконаправленный луч непосредственно на абонентское устройство, уменьшая помехи.</p>
+      </div>
+      <div class="card">
+        <h3>2. Network Slicing и Edge Computing (MEC)</h3>
+        <p>Виртуализация физической сети на независимые логические слои с гарантированным SLA и размещение вычислительных серверов непосредственно на базовых станциях для снижения задержек.</p>
+      </div>
+      <div class="card">
+        <h3>3. Беспилотный транспорт C-V2X и телемедицина</h3>
+        <p>Взаимодействие автомобилей с дорожной инфраструктурой (задержка &lt; 5 мс), удаленная роботизированная хирургия по каналам URLLC и частные сети Private 5G на умных заводах.</p>
+      </div>
+      <div class="card">
+        <h3>4. Тенденции: 5G-Advanced (Rel-18) и 6G</h3>
+        <p>Интеграция ИИ в радиотракт (AI-Native RAN), спутниковые сети NTN, устройства RedCap и переход к сетям 6G (IMT-2030) с терагерцевым диапазоном и скоростью свыше 100 Гбит/с.</p>
+      </div>
+    </div>
+
+    <div class="sources-box">
+      <h3>Источники и спецификации:</h3>
+      <ul>
+        <li><strong>ITU-R Recommendation M.2083:</strong> <a href="https://www.itu.int/rec/R-REC-M.2083" target="_blank" rel="noopener noreferrer">IMT-2020 Vision — itu.int/rec/R-REC-M.2083</a></li>
+        <li><strong>3GPP TS 38.101:</strong> <a href="https://www.3gpp.org/specifications-technologies" target="_blank" rel="noopener noreferrer">NR User Equipment radio transmission and reception — 3gpp.org/specifications-technologies</a></li>
+        <li><strong>Ericsson Mobility Report:</strong> <a href="https://www.ericsson.com/en/reports-and-papers/mobility-report" target="_blank" rel="noopener noreferrer">5G for Business &amp; Industry 4.0 — ericsson.com/en/reports-and-papers/mobility-report</a></li>
+        <li><strong>Nokia Bell Labs:</strong> <a href="https://www.bell-labs.com/research-innovation/what-we-do/6g/" target="_blank" rel="noopener noreferrer">Communications in the 6G Era — bell-labs.com/research-innovation/what-we-do/6g</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ И АВТОР -->
+  <section id="author" class="page-section">
+    <div class="hero">
+      <span class="tag">Сведения о разработчике</span>
+      <h1>Контакты и автор проекта</h1>
+      <p class="lead">Информация о разработчике научно-образовательного веб-портала «Цифровые технологии будущего: Робототехника, Блокчейн, Интернет вещей и 5G-технологии связи» и авторе реферата «Структура экспертных систем».</p>
+      
+      <table>
+        <tbody>
+          <tr>
+            <th>Автор проекта и реферата</th>
+            <td><strong>Глушкова М. С.</strong></td>
+          </tr>
+          <tr>
+            <th>Учебная группа</th>
+            <td>ДКМ-261</td>
+          </tr>
+          <tr>
+            <th>Электронная почта</th>
+            <td><a href="mailto:margo040908@icloud.com">margo040908@icloud.com</a></td>
+          </tr>
+          <tr>
+            <th>Дата обновления</th>
+            <td>16.12.2026</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="btn-group">
+        <button class="btn" onclick="showPage('es-summary', document.querySelectorAll('#main-nav button')[0])">К реферату: Структура ЭС</button>
+        <button class="btn btn-outline" onclick="showPage('home', document.querySelectorAll('#main-nav button')[2])">← Вернуться на Главную</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>© 2026 Цифровые технологии будущего &amp; Экспертные системы</strong> | Научно-образовательный проект</p>
+  <p style="margin-bottom: 0;">Автор: Глушкова М. С., ДКМ-261 | Обновлено: 16.12.2026</p>
+</footer>
+
+<script>
+  function showPage(pageId, btnElement) {
+    document.querySelectorAll('.page-section').forEach(section => {
+      section.classList.remove('active');
+    });
+    const target = document.getElementById(pageId);
+    if (target) {
+      target.classList.add('active');
+    }
+
+    document.querySelectorAll('#main-nav button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    if (btnElement) {
+      btnElement.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
